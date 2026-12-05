@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --color-cream: #fdfcf6;
+  --color-sand: #f4f0e2;
+  --color-obsidian: #0b0b0c;
+  --color-espresso: #15130f;
+  --color-cobalt: #3b6fd8;
+  --color-cobalt-dark: #2c5ac0;
+  --color-gold-warm: #e6c678;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    scroll-padding-top: 92px;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  button, a, select, input[type="checkbox"], input[type="radio"] {
+    cursor: pointer;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+@keyframes offer-sheen {
+  0%, 72% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(280%) skewX(-20deg);
+  }
+}
+
+@keyframes hero-img-in {
+  0% {
+    transform: scale(1.06);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+}
+
+@keyframes stamp-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes truck-drive {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  45% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes truck-wobble {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-2.5deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes hex-wave-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  22% {
+    opacity: 0.3;
+    transform: scale(1.01);
+  }
+  65% {
+    opacity: 0.16;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-hero-img {
+  animation: hero-img-in 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-stamp-spin {
+  animation: stamp-spin 22s linear infinite;
+}
+
+.animate-truck {
+  animation: truck-drive 2.4s ease-in-out infinite, truck-wobble 1.2s ease-in-out infinite;
+}
+
+@layer components {
+  .offer-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .offer-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 38%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.28),
+      transparent
+    );
+    transform: translateX(-140%) skewX(-20deg);
+    animation: offer-sheen 4.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.28),
+      transparent
+    );
+    transform: translateX(-120%) skewX(-18deg);
+    pointer-events: none;
+  }
+
+  .btn-shine:hover::after {
+    animation: shine-sweep 0.72s ease forwards;
+  }
+}
+
+.magazine-perspective {
+  perspective: 1400px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-stamp-spin,
+  .animate-truck,
+  .offer-sheen::after,
+  .animate-hero-img {
+    animation: none !important;
+  }
+}

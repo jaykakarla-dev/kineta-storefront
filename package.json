@@ -1,0 +1,29 @@
+{
+  "name": "kineta-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kineta full-stack e-commerce storefront (React + Vite + Tailwind + Framer Motion + Express + SQLite)",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "test": "npm --prefix backend test && npm --prefix frontend run typecheck",
+    "verify:python": "python scripts/studio_verify.py",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
+    "audit:all": "npm --prefix backend audit && npm --prefix frontend audit"
+  },
+  "contributors": [
+    {
+      "name": "Jay Kakarla",
+      "url": "https://falconova.com"
+    }
+  ],
+  "author": {
+    "name": "Jay Kakarla",
+    "url": "https://falconova.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jaykakarla-dev/kineta-storefront.git"
+  }
+}
